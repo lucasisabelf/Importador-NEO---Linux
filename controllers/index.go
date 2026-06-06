@@ -121,10 +121,8 @@ func ToImport(w http.ResponseWriter, r *http.Request) {
 		totalSteps := len(balancas) + 1
 		currentStep := 0
 
-		checkImport := r.FormValue("Importar-checkbox")
-		if checkImport == "on" {
-
-		}
+		// TODO: handle Importar-checkbox == "on" (full import vs selective import)
+		_ = r.FormValue("Importar-checkbox")
 
 		{
 			for _, balanca := range balancas {
@@ -287,5 +285,6 @@ func ToImport(w http.ResponseWriter, r *http.Request) {
 }
 
 func LogHtml(w http.ResponseWriter, r *http.Request) {
-
+	// TODO: render import log file as HTML; read log.txt and stream to client
+	http.Error(w, "not implemented", http.StatusNotImplemented)
 }
